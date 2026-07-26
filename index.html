@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duta Inspirasi Indonesia | Digital Experience & Storytelling</title>
+  <meta name="description" content="Digital Showcase & Storytelling Journey Duta Inspirasi Indonesia - Platform pemberdayaan pemuda yang membina 38 Provinsi menuju Generasi Emas 2045.">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Custom Interactive Cursor -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="custom-cursor-follower" id="cursor-follower"></div>
+
+  <!-- Preloader Screen (Logo Duta Inspirasi Indonesia) -->
+  <div id="preloader">
+    <img src="gambar/logo duta inspirasi indonesia.png" alt="Logo Duta Inspirasi Indonesia Official" class="preloader-logo">
+    <div class="preloader-text">DUTA INSPIRASI INDONESIA</div>
+    <div class="preloader-bar-bg">
+      <div class="preloader-bar-fill" id="preloader-fill"></div>
+    </div>
+    <div class="preloader-percent" id="preloader-percent">0%</div>
+  </div>
+
+  <!-- Background Ambient Particles & Batik Accent Overlay -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="batik-texture"></div>
+
+  <!-- ==========================================================================
+       NAVBAR (STICKY & GLASSMORPHIC DARK MAROON ON SCROLL)
+       ========================================================================== -->
+  <header class="navbar" id="main-navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <img src="gambar/logo duta inspirasi indonesia.png" alt="Logo Duta Inspirasi Indonesia" class="nav-logo-img">
+        <div class="nav-logo-text">DUTA <span>INSPIRASI</span></div>
+      </a>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#hero" class="nav-link active">HOME</a></li>
+          <li><a href="#about" class="nav-link">ABOUT US</a></li>
+          <li><a href="#visi-misi" class="nav-link">VISI & MISI</a></li>
+          <li><a href="#journey" class="nav-link">PERJALANAN</a></li>
+          <li><a href="#tympl" class="nav-link">PROGRAM</a></li>
+          <li><a href="#founder-message" class="nav-link">INSPIRASI</a></li>
+          <li><a href="#thank-you" class="nav-link">CONTACT</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <aside class="mobile-drawer" id="mobile-drawer">
+    <ul class="mobile-nav-links">
+      <li><a href="#hero" class="mobile-nav-link">HOME</a></li>
+      <li><a href="#about" class="mobile-nav-link">ABOUT US</a></li>
+      <li><a href="#visi-misi" class="mobile-nav-link">VISI & MISI</a></li>
+      <li><a href="#journey" class="mobile-nav-link">PERJALANAN</a></li>
+      <li><a href="#tympl" class="mobile-nav-link">PROGRAM TYMPL</a></li>
+      <li><a href="#founder-message" class="mobile-nav-link">FOUNDER MESSAGE</a></li>
+      <li><a href="#youth-network" class="mobile-nav-link">YOUTH NETWORK</a></li>
+      <li><a href="#thank-you" class="mobile-nav-link">CONTACT & THANK YOU</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <!-- ==========================================================================
+         PAGE 1 — HERO SECTION (CINEMATIC DEEP RED & DARK MAROON)
+         Composition: [LOGO DUTA INSPIRASI] + [GARUDA PANCASILA ASLI] (SIDE-BY-SIDE)
+         Title Text: PURE WHITE SOLID (#FFFFFF)
+         ========================================================================== -->
+    <section id="hero" class="section-hero">
+      <canvas class="hero-particles-canvas" id="garuda-particles"></canvas>
+
+      <div class="hero-content" id="hero-content-wrapper">
+
+        <!-- SIDE-BY-SIDE BRAND & NATIONAL EMBLEM ROW -->
+        <div class="hero-emblem-row" id="hero-emblem-row">
+          <!-- 1. Logo Duta Inspirasi Indonesia -->
+          <div class="hero-logo-box">
+            <div class="hero-logo-glow"></div>
+            <img src="gambar/logo duta inspirasi indonesia.png" alt="Logo Duta Inspirasi Indonesia" class="hero-logo-img">
+          </div>
+
+          <!-- 2. Lambang Garuda Pancasila Asli Republik Indonesia -->
+          <div class="hero-garuda-wrapper">
+            <div class="garuda-ambient-light"></div>
+            <img src="gambar/lambang garuda.png" alt="Garuda Pancasila - Lambang Negara Republik Indonesia" class="garuda-pancasila-official" id="garuda-hero-official">
+          </div>
+        </div>
+
+        <!-- 3. Title (PURE WHITE SOLID #FFFFFF) -->
+        <h1 class="hero-title" id="hero-title">DUTA INSPIRASI INDONESIA</h1>
+
+        <!-- 4. Tagline Badge -->
+        <div class="hero-tagline-badge" id="hero-tagline">
+          <i data-lucide="sparkles"></i>
+          3 BULAN MENGABDI, SELAMANYA MENGINSPIRASI
+        </div>
+
+        <!-- 5. CTA Button -->
+        <div class="hero-cta-box" id="hero-cta">
+          <a href="#about" class="btn btn-primary">
+            <i data-lucide="compass"></i>
+            MEMULAI PERJALANAN
+          </a>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" id="hero-scroll-indicator">
+        <span>SCROLL TO EXPLORE ↓</span>
+      </a>
+    </section>
+
+    <!-- ==========================================================================
+         PAGE 2 — ABOUT US (OFF-WHITE BREATHING SPACE & ACCURATE INDONESIA MAP)
+         ========================================================================== -->
+    <section id="about" class="section-light">
+      <div class="container">
+        <div class="about-grid">
+          <!-- Storytelling Text Column -->
+          <div class="about-story-col">
+            <span class="section-tag">ABOUT US</span>
+            <h2 class="section-title">SIAPA KAMI?</h2>
+
+            <p class="about-story-text" id="about-text-reveal">
+              "Duta Inspirasi Indonesia Merupakan platform pemberdayaan pemuda yang membina pemuda-pemudi terpilih 38 Provinsi di indonesia dan menghadirkan berbagai program kepemudaan positif tingkat nasional dan international guna mencapai generasi emas 2045."
+            </p>
+
+            <div class="about-counters-grid">
+              <div class="counter-card">
+                <div class="counter-number" data-target="38">0</div>
+                <div class="counter-label">38 PROVINSI DISAMPAIKAN</div>
+              </div>
+
+              <div class="counter-card">
+                <div class="counter-number" data-target="100">%</div>
+                <div class="counter-label">PEMBERDAYAAN PEMUDA</div>
+              </div>
+
+              <div class="counter-card full-width">
+                <div style="font-weight:800; color:var(--red-primary); font-size:0.9rem; letter-spacing:0.1em; margin-bottom:4px;">PROGRAM NASIONAL & INTERNASIONAL</div>
+                <div style="font-size:0.85rem; color:var(--text-secondary-light-theme);">Wadah aksi nyata kolaborasi internasional untuk akselerasi kepemimpinan muda.</div>
+              </div>
+
+              <div class="generasi-emas-banner">
+                <i data-lucide="award" class="generasi-emas-icon"></i>
+                <div>
+                  <div class="generasi-emas-title">GENERASI EMAS 2045</div>
+                  <div class="generasi-emas-desc">Komitmen berkelanjutan melahirkan pemuda berprestasi dari Sabang sampai Merauke.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accurate Indonesia Map Visual Component -->
+          <div class="about-network-wrapper">
+            <div class="network-header">
+              <div class="network-title">INDONESIAN YOUTH NETWORK</div>
+              <div class="network-status">
+                <span class="network-status-dot"></span>
+                <span>38 PROVINSI ACTIVE NETWORK</span>
+              </div>
+            </div>
+
+            <!-- Accurate Indonesia Vector Map Overlay Container -->
+            <div class="map-visual-container" id="about-map-box">
+              <img src="gambar/peta indonesia.png" alt="Peta Indonesia Akurat Sabang Sampai Merauke" class="accurate-indonesia-map-img" id="about-map-img">
+              <canvas id="about-map-nodes-canvas" class="map-nodes-overlay"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PAGE 3 — VISI & MISI (DEEP RED BACKGROUND)
+         ========================================================================== -->
+    <section id="visi-misi" class="section-deep-red">
+      <div class="container">
+
+        <!-- Vision Showcase Box -->
+        <div class="visi-hero-box">
+          <img src="gambar/lambang garuda.png" alt="Garuda Pancasila Watermark" class="visi-garuda-watermark-official">
+
+          <span class="section-tag-gold">OUR VISION</span>
+          <h2 class="visi-quote-large">
+            "Menjadi wadah pemberdayaan kepemudaan terbesar yang berdampak luas guna mencapai <span>generasi emas 2045</span>."
+          </h2>
+        </div>
+
+        <!-- Mission Cards -->
+        <div style="text-align: center; margin-bottom: 48px;">
+          <span class="section-tag-gold">OUR MISSION</span>
+          <h2 class="section-title-light">3 PILAR KEPEMIMPINAN</h2>
+        </div>
+
+        <div class="misi-cards-grid">
+          <!-- Mission 1 -->
+          <div class="misi-card-maroon">
+            <div class="misi-card-icon">
+              <i data-lucide="lightbulb"></i>
+            </div>
+            <h3 class="misi-card-title">LEADING INNOVATIONS</h3>
+            <p class="misi-card-desc">
+              Mendorong pemuda-pemudi di 38 Provinsi melahirkan inovasi sosial, karya kreatif, dan ide solutif untuk menjawab tantangan zaman.
+            </p>
+          </div>
+
+          <!-- Mission 2 -->
+          <div class="misi-card-maroon">
+            <div class="misi-card-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <h3 class="misi-card-title">SPREADING INSPIRATIONS</h3>
+            <p class="misi-card-desc">
+              Menyebarkan narasi positif, pengalaman nyata, dan energi kebaikan melalui platform digital serta aksi nyata di seluruh pelosok Indonesia.
+            </p>
+          </div>
+
+          <!-- Mission 3 -->
+          <div class="misi-card-maroon">
+            <div class="misi-card-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3 class="misi-card-title">GIVING COLLABORATIONS</h3>
+            <p class="misi-card-desc">
+              Memfasilitasi kemitraan lintas organisasi, lembaga nasional, dan internasional demi memperluas jangkauan dan keberlanjutan dampak.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PAGE 4 — JOURNEY (DOCUMENTARY TIMELINE & LIGHTBOX - OFF-WHITE BG)
+         ========================================================================== -->
+    <section id="journey" class="section-light">
+      <div class="container">
+        <div style="text-align: center;">
+          <span class="section-tag">DOCUMENTARY JOURNEY</span>
+          <h2 class="section-title">OUR JOURNEY</h2>
+          <p class="section-subtitle" style="margin: 0 auto;">RAPAT KOORDINASI DUTA INSPIRASI INDONESIA</p>
+        </div>
+
+        <!-- Timeline Step Tabs -->
+        <div class="timeline-navigation">
+          <button class="timeline-tab-btn active" data-tab="1">01 — RAPAT KOORDINASI 1</button>
+          <button class="timeline-tab-btn" data-tab="2">02 — RAPAT KOORDINASI 2</button>
+          <button class="timeline-tab-btn" data-tab="3">03 — RAPAT KOORDINASI 3</button>
+          <button class="timeline-tab-btn" data-tab="4">04 — RAPAT KOORDINASI 4</button>
+        </div>
+
+        <!-- Dynamic Timeline Detail Card -->
+        <div class="journey-detail-card-light" id="journey-panel">
+          <div>
+            <span class="journey-badge-red" id="journey-badge">TAHAP I — KONSOLIDASI</span>
+            <h3 class="journey-title-dark" id="journey-title">RAPAT KOORDINASI 1</h3>
+            <div class="journey-date-red" id="journey-date">
+              <i data-lucide="calendar"></i>
+              <span>ORIENTASI & PENYELARASAN VISI NASIONAL</span>
+            </div>
+            <p class="journey-desc-dark" id="journey-desc">
+              Penyelarasan visi nasional pengurus 38 Provinsi, pengenalan sistem kerja kepemudaan, serta perancangan target awal program unggulan Duta Inspirasi Indonesia.
+            </p>
+            <button class="btn btn-primary" id="open-lightbox-btn">
+              <i data-lucide="image"></i>
+              LIHAT DOKUMENTASI FULL
+            </button>
+          </div>
+
+          <!-- Dropzone & Media Viewer Simulator -->
+          <div class="upload-dropzone-light" id="upload-zone">
+            <input type="file" id="file-input" accept="image/*,video/*">
+            <i data-lucide="upload-cloud" class="upload-icon-red"></i>
+            <div class="upload-title-dark" id="upload-title-text">[UPLOAD DOKUMENTASI RAPAT KOORDINASI 1]</div>
+            <div class="upload-sub-dark">Klik atau drag foto/video dokumentasi di sini</div>
+            <img src="" alt="Documentation Preview" class="preview-media-img" id="preview-img" style="display: none;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightbox-modal">
+      <div class="lightbox-content-box">
+        <button class="lightbox-close-btn" id="lightbox-close">&times;</button>
+        <div style="text-align: center; padding: 20px;">
+          <i data-lucide="camera" style="width:60px; height:60px; color: var(--gold-accent); margin-bottom:16px;"></i>
+          <h3 id="lightbox-modal-title" style="font-size:1.6rem; color:var(--text-on-dark); margin-bottom:8px;">Dokumentasi Rapat Koordinasi</h3>
+          <p id="lightbox-modal-desc" style="color:var(--text-muted-dark); margin-bottom:24px;">Album galeri foto & video resmi Duta Inspirasi Indonesia</p>
+          <div style="background: rgba(255,255,255,0.08); padding: 40px; border-radius: 16px; border: 1px dashed rgba(212,175,55,0.3);">
+            <i data-lucide="film" style="width:40px; height:40px; color: var(--red-primary); margin-bottom:12px;"></i>
+            <div style="font-weight:700; color:var(--text-on-dark);">MEDIA LIGHTBOX VIEWER SLIDESHOW</div>
+            <small style="color:var(--text-muted-dark);">Foto dokumentasi kegiatan rapat dapat dislide dan di-zoom di sini.</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         PAGE 5 — THE TYMPL (DEEP RED BACKGROUND)
+         ========================================================================== -->
+    <section id="tympl" class="section-deep-red">
+      <div class="container">
+        <div style="text-align: center; margin-bottom: 48px;">
+          <span class="section-tag-gold">PROGRAM ECOSYSTEM</span>
+          <h2 class="section-title-light">THE TYMPL</h2>
+          <p class="section-subtitle-light" style="margin: 0 auto;">5 PROGRAM, 1 SEMANGAT INSPIRASI</p>
+        </div>
+
+        <div class="tympl-carousel-wrapper">
+          <!-- Card 1: TikTok -->
+          <div class="tympl-card-maroon">
+            <span class="tympl-card-num">01</span>
+            <div class="tympl-card-icon">
+              <i data-lucide="video"></i>
+            </div>
+            <div>
+              <h3 class="tympl-card-title">TIKTOK</h3>
+              <p class="tympl-card-desc">Konten edukasi kepemudaan kreatif & relatable khas Gen Z di 38 Provinsi.</p>
+            </div>
+            <a href="#program-details-1" class="btn btn-outline">EXPLORE PROGRAM</a>
+          </div>
+
+          <!-- Card 2: YouTube -->
+          <div class="tympl-card-maroon">
+            <span class="tympl-card-num">02</span>
+            <div class="tympl-card-icon">
+              <i data-lucide="youtube"></i>
+            </div>
+            <div>
+              <h3 class="tympl-card-title">YOUTUBE</h3>
+              <p class="tympl-card-desc">Tayangan dokumenter pengabdian, highlight kegiatan, & webinar nasional.</p>
+            </div>
+            <a href="#program-details-1" class="btn btn-outline">EXPLORE PROGRAM</a>
+          </div>
+
+          <!-- Card 3: Millenials Menginspirasi -->
+          <div class="tympl-card-maroon">
+            <span class="tympl-card-num">03</span>
+            <div class="tympl-card-icon">
+              <i data-lucide="award"></i>
+            </div>
+            <div>
+              <h3 class="tympl-card-title">MILLENIALS MENGINSPIRASI</h3>
+              <p class="tympl-card-desc">Platform apresiasi & pengangkatan profil tokoh muda paling berdampak.</p>
+            </div>
+            <a href="#program-details-1" class="btn btn-outline">EXPLORE PROGRAM</a>
+          </div>
+
+          <!-- Card 4: Podcast -->
+          <div class="tympl-card-maroon">
+            <span class="tympl-card-num">04</span>
+            <div class="tympl-card-icon">
+              <i data-lucide="mic"></i>
+            </div>
+            <div>
+              <h3 class="tympl-card-title">PODCAST</h3>
+              <p class="tympl-card-desc">Ruang bincang inspiratif seputar perjalanan karier, karya, & studi.</p>
+            </div>
+            <a href="#program-details-2" class="btn btn-outline">EXPLORE PROGRAM</a>
+          </div>
+
+          <!-- Card 5: Library -->
+          <div class="tympl-card-maroon">
+            <span class="tympl-card-num">05</span>
+            <div class="tympl-card-icon">
+              <i data-lucide="book-open"></i>
+            </div>
+            <div>
+              <h3 class="tympl-card-title">LIBRARY</h3>
+              <p class="tympl-card-desc">Perpustakaan digital & pusat literasi terbuka untuk pemuda Indonesia.</p>
+            </div>
+            <a href="#program-details-2" class="btn btn-outline">EXPLORE PROGRAM</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PAGE 6 & 7 — PROGRAM DETAILS (MAGAZINE SHOWCASE - LIGHT BG)
+         ========================================================================== -->
+    <!-- PAGE 6: TIKTOK, YOUTUBE, MILLENIALS MENGINSPIRASI -->
+    <section id="program-details-1" class="section-light">
+      <div class="container">
+        <div style="margin-bottom: 60px;">
+          <span class="section-tag">DIGITAL MAGAZINE SHOWCASE</span>
+          <h2 class="section-title">PROGRAM DETAIL — BAGIAN I</h2>
+        </div>
+
+        <!-- 1. TIKTOK -->
+        <div class="magazine-block">
+          <div class="magazine-grid">
+            <div>
+              <div class="magazine-tag">PROGRAM 01</div>
+              <h3 class="magazine-title">TIKTOK DUTA INSPIRASI</h3>
+              <p class="magazine-body">
+                Menjangkau jutaan pemuda melalui konten video pendek yang menginspirasi, edukatif, dan menghibur. Menyuarakan cerita dari 38 Provinsi.
+              </p>
+              <ul class="magazine-features">
+                <li><i data-lucide="check-circle"></i> Edukasi beasiswa, kepemimpinan, dan self-growth</li>
+                <li><i data-lucide="check-circle"></i> Challenge karya kepemudaan & kampanye positif</li>
+                <li><i data-lucide="check-circle"></i> Liputan langsung aksi nyata Duta 38 Provinsi</li>
+              </ul>
+              <a href="#thank-you" class="btn btn-primary">KUNJUNGI TIKTOK</a>
+            </div>
+
+            <div class="magazine-media-card-maroon">
+              <div class="magazine-media-placeholder">
+                <i data-lucide="smartphone"></i>
+                <div class="magazine-media-label">[MEDIA EMBED TIKTOK]</div>
+                <small>Video Short & Feeds Preview Placeholder</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. YOUTUBE -->
+        <div class="magazine-block">
+          <div class="magazine-grid reverse">
+            <div>
+              <div class="magazine-tag">PROGRAM 02</div>
+              <h3 class="magazine-title">YOUTUBE OFFICIAL CHANNEL</h3>
+              <p class="magazine-body">
+                Kanal penayangan dokumenter resmi, liputan eksklusif Rapat Koordinasi, talkshow, dan webinar kepemudaan berskala nasional & internasional.
+              </p>
+              <ul class="magazine-features">
+                <li><i data-lucide="check-circle"></i> Dokumenter Pengabdian Pemuda Indonesia</li>
+                <li><i data-lucide="check-circle"></i> Live Streaming Series & Grand Webinar</li>
+                <li><i data-lucide="check-circle"></i> High-definition Aftermovie Events</li>
+              </ul>
+              <a href="#thank-you" class="btn btn-primary">SUBSCRIBE CHANNEL</a>
+            </div>
+
+            <div class="magazine-media-card-maroon">
+              <div class="magazine-media-placeholder">
+                <i data-lucide="youtube"></i>
+                <div class="magazine-media-label">[MEDIA EMBED YOUTUBE]</div>
+                <small>Video Player & Highlights Preview Placeholder</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. MILLENIALS MENGINSPIRASI -->
+        <div class="magazine-block">
+          <div class="magazine-grid">
+            <div>
+              <div class="magazine-tag">PROGRAM 03</div>
+              <h3 class="magazine-title">MILLENIALS MENGINSPIRASI</h3>
+              <p class="magazine-body">
+                Wadah apresiasi nasional yang mengangkat figur-figur inspiratif dari generasi muda yang telah membawa perubahan positif di daerah masing-masing.
+              </p>
+              <ul class="magazine-features">
+                <li><i data-lucide="check-circle"></i> Profiling Tokoh Muda Berprestasi</li>
+                <li><i data-lucide="check-circle"></i> Awarding & Networking Forum</li>
+                <li><i data-lucide="check-circle"></i> Publikasi Kisah Inspirasi Indonesia</li>
+              </ul>
+            </div>
+
+            <div class="magazine-media-card-maroon">
+              <div class="magazine-media-placeholder">
+                <i data-lucide="award"></i>
+                <div class="magazine-media-label">[GALLERY MILLENIALS MENGINSPIRASI]</div>
+                <small>Documentation & Awarding Showcase Placeholder</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: PODCAST & LIBRARY -->
+    <section id="program-details-2" class="section-white">
+      <div class="container">
+        <div style="margin-bottom: 60px;">
+          <span class="section-tag">DIGITAL MAGAZINE SHOWCASE</span>
+          <h2 class="section-title">PROGRAM DETAIL — BAGIAN II</h2>
+        </div>
+
+        <!-- 4. PODCAST -->
+        <div class="magazine-block">
+          <div class="magazine-grid">
+            <div>
+              <div class="magazine-tag">PROGRAM 04</div>
+              <h3 class="magazine-title">PODCAST DUTA INSPIRASI</h3>
+              <p class="magazine-body">
+                Diskusi audio & visual mendalam bersama praktisi, tokoh bangsa, dan pemuda inspiratif membahas karier, kepemimpinan, dan kesehatan mental.
+              </p>
+              <ul class="magazine-features">
+                <li><i data-lucide="check-circle"></i> Weekly Audio & Video Podcast</li>
+                <li><i data-lucide="check-circle"></i> Q&A Interaktif bersama Tokoh Inspiratif</li>
+                <li><i data-lucide="check-circle"></i> Akses Spotify & Apple Podcasts</li>
+              </ul>
+              <a href="#thank-you" class="btn btn-outline">DENGARKAN PODCAST</a>
+            </div>
+
+            <div class="magazine-media-card-maroon">
+              <div class="magazine-media-placeholder">
+                <i data-lucide="headphones"></i>
+                <div class="magazine-media-label">[AUDIO / PODCAST PLAYER]</div>
+                <small>Spotify Embed & Media Player Placeholder</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. LIBRARY -->
+        <div class="magazine-block">
+          <div class="magazine-grid reverse">
+            <div>
+              <div class="magazine-tag">PROGRAM 05</div>
+              <h3 class="magazine-title">DUTA INSPIRASI LIBRARY</h3>
+              <p class="magazine-body">
+                Pusat literasi digital terbuka yang menyediakan E-Book, modul kepemimpinan, dan panduan praktis untuk mendukung pengembangan kapasitas pemuda.
+              </p>
+              <ul class="magazine-features">
+                <li><i data-lucide="check-circle"></i> E-Book & Modul Pelatihan Gratis</li>
+                <li><i data-lucide="check-circle"></i> Jurnal & Artikel Kepemudaan</li>
+                <li><i data-lucide="check-circle"></i> Workshop Literasi Digital</li>
+              </ul>
+              <a href="#thank-you" class="btn btn-outline">AKSES LIBRARY</a>
+            </div>
+
+            <div class="magazine-media-card-maroon">
+              <div class="magazine-media-placeholder">
+                <i data-lucide="book-open"></i>
+                <div class="magazine-media-label">[DIGITAL LIBRARY CATALOG]</div>
+                <small>E-Book & Resource Catalog Placeholder</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PAGE 8 — FOUNDER CLOSING STATEMENT (DEEP RED TO DARK MAROON BG)
+         ========================================================================== -->
+    <section id="founder-message" class="section-maroon">
+      <div class="founder-ambient-glow"></div>
+
+      <div class="container">
+        <div class="founder-card">
+          <span class="section-tag-gold">WORDS THAT REMAIN</span>
+          <h2 class="section-title-light" style="margin-bottom: 40px;">PESAN KEPEMIMPINAN</h2>
+
+          <div class="founder-avatar-frame">
+            <div class="founder-avatar-img" id="founder-img-box">
+              <img src="gambar/foto kak safhira.png" alt="Kak Safhira - Founder Duta Inspirasi Indonesia" class="founder-photo">
+            </div>
+          </div>
+          <div style="font-size:0.85rem; color:var(--gold-accent); font-weight:800; letter-spacing:0.15em; margin-bottom:24px;">
+            SAFHIRA ALFARISI
+          </div>
+
+          <div class="founder-quote-box">
+            <p class="founder-quote">
+              “<span id="typewriter-quote"></span><span class="typewriter-cursor"></span>”
+            </p>
+          </div>
+
+          <div class="founder-name">AS KAK SAFHIRA</div>
+          <div class="founder-title">Founder Duta Inspirasi Indonesia</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PAGE 9 — INDONESIAN YOUTH NETWORK (DARK MAROON TO DEEP RED BG)
+         ========================================================================== -->
+    <section id="youth-network" class="section-youth-network">
+      <div class="youth-network-bg-glow"></div>
+
+      <!-- Subtle Garuda Watermark Backdrop -->
+      <img src="gambar/lambang garuda.png" alt="Garuda Pancasila Background" class="network-garuda-backdrop">
+
+      <div class="container">
+        <div class="youth-network-container">
+          <span class="section-tag-gold">THE INDONESIAN YOUTH NETWORK</span>
+
+          <!-- Main Feature Accurate Indonesia Archipelago Map Stage (ENLARGED) -->
+          <div class="accurate-map-stage" id="youth-map-stage">
+            <img src="gambar/peta indonesia.png" alt="Peta Indonesia Akurat Sabang Sampai Merauke" class="accurate-main-map-img" id="youth-map-img">
+            <canvas id="youth-network-canvas" class="youth-nodes-canvas"></canvas>
+
+            <!-- Interactive Hover Tooltip -->
+            <div class="map-tooltip" id="map-tooltip">
+              <div class="tooltip-province" id="tooltip-prov-name">Jawa Barat</div>
+              <div class="tooltip-quote" id="tooltip-prov-quote">"Ruang tumbuh bagi anak muda yang terus bergerak, berkarya, dan menginspirasi."</div>
+            </div>
+          </div>
+
+          <!-- Slogan Reveal Component -->
+          <div class="slogan-reveal-box" id="slogan-box">
+            <h2 class="slogan-heading">
+              3 BULAN MENGABDI,<br><span class="slogan-gold">SELAMANYA MENGINSPIRASI</span>
+            </h2>
+
+            <p class="slogan-sub">
+              "Karena pengabdian mungkin memiliki batas waktu, tetapi inspirasi tidak pernah memiliki batas."
+            </p>
+
+            <a href="#thank-you" class="btn btn-gold">
+              <i data-lucide="heart"></i>
+              BERGABUNG BERSAMA KAMI
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PAGE 10 — THANK YOU & CLOSING (OFF-WHITE BG)
+         ========================================================================== -->
+    <section id="thank-you" class="section-light">
+      <div class="container">
+        <div class="thank-you-box">
+          <img src="gambar/logo duta inspirasi indonesia.png" alt="Logo Duta Inspirasi Indonesia" class="thank-you-logo-img">
+          <h2 class="thank-you-title">TERIMA KASIH</h2>
+          <p class="thank-you-text">
+            Terima kasih telah menjadi bagian dari perjalanan Duta Inspirasi Indonesia. Mari bersinergi mewujudkan Generasi Emas 2045.
+          </p>
+
+          <a href="https://www.instagram.com/dutainspirasi.indonesia/" target="_blank" rel="noopener noreferrer" class="instagram-badge">
+            <i data-lucide="instagram"></i>
+            <span>@dutainspirasi.indonesia</span>
+          </a>
+
+          <a href="https://www.instagram.com/dutainspirasi.indonesia/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <i data-lucide="arrow-right-circle"></i>
+            FOLLOW OUR JOURNEY
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER (DARK MAROON BG WITH SUBTLE BATIK TOUCH)
+       ========================================================================== -->
+  <footer class="footer-maroon">
+    <div class="footer-batik-texture"></div>
+    <div class="container footer-container">
+      <div class="footer-quote">"3 Bulan Mengabdi, Selamanya Menginspirasi"</div>
+      <div class="footer-copy">© 2026 DUTA INSPIRASI INDONESIA. All Rights Reserved.</div>
+      <div style="font-size: 0.88rem;">
+        Instagram: <a href="https://www.instagram.com/dutainspirasi.indonesia/" target="_blank" rel="noopener noreferrer" style="color: var(--gold-accent); text-decoration:none; font-weight:700;">@dutainspirasi.indonesia</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="main.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>

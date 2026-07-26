@@ -1,0 +1,2005 @@
+/* ==========================================================================
+   DUTA INSPIRASI INDONESIA — REDESIGN UI/UX SYSTEM
+   Color Palette: Primary Indonesian Red (#C1121F), Deep Red (#8B0000),
+   Dark Maroon (#65000B), Wine Red (#7A1F2B), Off White (#F8F6F2),
+   Pure White (#FFFFFF), Soft Gold (#D4AF37).
+   Zero Pure Black — Modern, Cinematic, Nationalistic Gen Z Experience.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS & RESET
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap');
+
+:root {
+  /* Color Tokens */
+  --red-primary: #C1121F;      /* Primary Indonesian Red */
+  --red-bright: #E61F2E;       /* Bright Red Highlight */
+  --red-deep: #8B0000;         /* Deep Red */
+  --red-maroon: #65000B;       /* Dark Maroon */
+  --red-wine: #7A1F2B;         /* Wine Red */
+
+  --bg-offwhite: #F8F6F2;      /* Off White / Ivory Background */
+  --bg-white: #FFFFFF;         /* Pure White */
+  --bg-lightgray: #E5E5E5;     /* Light Gray */
+
+  --gold-accent: #D4AF37;      /* Soft Gold */
+  --gold-light: #F3E5AB;       /* Soft Gold Light */
+  --gold-glow: rgba(212, 175, 55, 0.35);
+
+  /* Text Colors */
+  --text-on-dark: #FFFFFF;              /* Pure White Text on Dark BG */
+  --text-muted-dark: #E5E5E5;           /* Light Gray Text on Dark BG */
+  --text-on-light: #65000B;             /* Dark Maroon Text on Light BG */
+  --text-secondary-light-theme: #7A1F2B; /* Wine Red Text on Light BG */
+
+  /* Typography */
+  --font-main: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* Glassmorphism */
+  --glass-nav-scrolled: rgba(101, 0, 11, 0.94);
+  --glass-card-dark: rgba(122, 31, 43, 0.85);
+
+  /* Transitions */
+  --trans-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --trans-smooth: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Elevation & Shadows */
+  --shadow-sm: 0 4px 16px rgba(101, 0, 11, 0.06);
+  --shadow-md: 0 12px 32px rgba(101, 0, 11, 0.12);
+  --shadow-lg: 0 24px 60px rgba(101, 0, 11, 0.25);
+  --shadow-red: 0 12px 40px rgba(193, 18, 31, 0.35);
+  --shadow-gold: 0 12px 40px rgba(212, 175, 55, 0.25);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-main);
+  background-color: var(--bg-offwhite);
+  color: var(--text-on-light);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  position: relative;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Custom Interactive Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: var(--red-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+  box-shadow: 0 0 12px var(--red-bright);
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(193, 18, 31, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+}
+
+body.cursor-hover .custom-cursor {
+  width: 18px;
+  height: 18px;
+  background-color: var(--gold-accent);
+  box-shadow: 0 0 16px var(--gold-accent);
+}
+
+body.cursor-hover .custom-cursor-follower {
+  width: 54px;
+  height: 54px;
+  border-color: var(--gold-accent);
+}
+
+/* --------------------------------------------------------------------------
+   2. PRELOADER SCREEN (FEATURING LOGO DUTA INSPIRASI INDONESIA)
+   -------------------------------------------------------------------------- */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, var(--red-deep) 0%, var(--red-maroon) 100%);
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.preloader-logo {
+  height: 120px;
+  width: auto;
+  margin-bottom: 24px;
+  animation: pulseLogo 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.7));
+  object-fit: contain;
+}
+
+@keyframes pulseLogo {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.9)); }
+}
+
+.preloader-text {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  color: var(--text-on-dark);
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.preloader-bar-bg {
+  width: 240px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.preloader-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--red-primary), var(--gold-accent));
+  transition: width 0.3s ease;
+  border-radius: 4px;
+}
+
+.preloader-percent {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+  letter-spacing: 0.1em;
+}
+
+/* --------------------------------------------------------------------------
+   3. BACKGROUND CANVAS & SUBTLE BATIK TEXTURE OVERLAY
+   -------------------------------------------------------------------------- */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.batik-texture {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(193, 18, 31, 0.5) 1px, transparent 1px), radial-gradient(rgba(212, 175, 55, 0.5) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   4. STICKY GLASSMORPHIC NAVBAR (DARK MAROON ON SCROLL)
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9000;
+  padding: 24px 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: transparent;
+}
+
+.navbar.scrolled {
+  padding: 14px 0;
+  background: var(--glass-nav-scrolled);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 30px rgba(101, 0, 11, 0.4);
+}
+
+.nav-container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-on-dark);
+  transition: transform var(--trans-fast);
+}
+
+.nav-logo-img {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(212,175,55,0.4));
+}
+
+.nav-logo:hover {
+  transform: translateY(-2px);
+}
+
+.nav-logo-text {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+}
+
+.nav-logo-text span {
+  color: var(--gold-accent);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color var(--trans-fast);
+  padding: 8px 0;
+}
+
+.navbar.on-light-bg .nav-link {
+  color: var(--text-on-light);
+}
+
+.navbar.scrolled .nav-link {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-link:hover {
+  color: var(--gold-accent);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2.5px;
+  background-color: var(--gold-accent);
+  transition: width var(--trans-fast);
+  border-radius: 2px;
+}
+
+.nav-link.active {
+  color: var(--gold-accent);
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Mobile Hamburger */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 32px;
+  height: 24px;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 9500;
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #FFFFFF;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: translateY(10.5px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* Mobile Nav Drawer */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background-color: rgba(101, 0, 11, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 9200;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-drawer.open {
+  right: 0;
+}
+
+.mobile-nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.mobile-nav-link {
+  text-decoration: none;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-on-dark);
+  transition: color var(--trans-fast);
+}
+
+.mobile-nav-link:hover, .mobile-nav-link.active {
+  color: var(--gold-accent);
+}
+
+/* --------------------------------------------------------------------------
+   5. GENERAL SECTION LAYOUTS & FLOW
+   -------------------------------------------------------------------------- */
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+section {
+  position: relative;
+  padding: 120px 0;
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Section Color Themes */
+.section-hero {
+  background: radial-gradient(circle at 50% 35%, var(--red-deep) 0%, var(--red-maroon) 85%);
+  color: var(--text-on-dark);
+}
+
+.section-light {
+  background-color: var(--bg-offwhite);
+  color: var(--text-on-light);
+}
+
+.section-white {
+  background-color: var(--bg-white);
+  color: var(--text-on-light);
+}
+
+.section-deep-red {
+  background-color: var(--red-deep);
+  color: var(--text-on-dark);
+}
+
+.section-maroon {
+  background: linear-gradient(180deg, var(--red-deep) 0%, var(--red-maroon) 100%);
+  color: var(--text-on-dark);
+}
+
+.section-youth-network {
+  background: linear-gradient(180deg, var(--red-maroon) 0%, var(--red-deep) 100%);
+  color: var(--text-on-dark);
+}
+
+/* Section Headings */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red-primary);
+  margin-bottom: 14px;
+}
+
+.section-tag-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  margin-bottom: 14px;
+}
+
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--red-primary);
+  border-radius: 50%;
+}
+
+.section-tag-gold::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--gold-accent);
+  border-radius: 50%;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  color: var(--text-on-light);
+}
+
+.section-title-light {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  color: var(--text-on-dark);
+}
+
+.section-subtitle {
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: var(--text-secondary-light-theme);
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.section-subtitle-light {
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  color: var(--text-muted-dark);
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   6. BUTTON DESIGN SYSTEM (NO BLACK BUTTONS)
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 36px;
+  font-family: var(--font-main);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: var(--red-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-red);
+}
+
+.btn-primary:hover {
+  background: var(--red-deep);
+  border: 1.5px solid var(--gold-accent);
+  color: #FFFFFF;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 45px rgba(193, 18, 31, 0.45);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-accent), #B38F27);
+  color: var(--red-maroon);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 45px rgba(212, 175, 55, 0.45);
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-on-dark);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.section-light .btn-outline {
+  color: var(--text-on-light);
+  border-color: var(--red-primary);
+}
+
+.btn-outline:hover {
+  background: var(--red-primary);
+  border-color: var(--red-primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   7. PAGE 1 — HERO SECTION (SIDE-BY-SIDE LOGO & GARUDA PANCASILA)
+   Title: PURE WHITE SOLID (#FFFFFF) — NO GRADIENTS
+   -------------------------------------------------------------------------- */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding-top: 130px;
+  padding-bottom: 80px;
+}
+
+.hero-particles-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 960px;
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out, filter 0.5s ease-out;
+}
+
+/* Side by Side Logo & Garuda Emblem Row */
+.hero-emblem-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.hero-logo-box {
+  position: relative;
+  animation: heroLogoFloat 4s ease-in-out infinite;
+}
+
+.hero-logo-img {
+  height: 110px;
+  width: auto;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 24px rgba(212,175,55,0.6));
+}
+
+@keyframes heroLogoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, var(--red-bright) 0%, rgba(193,18,31,0) 70%);
+  border-radius: 50%;
+  filter: blur(25px);
+  opacity: 0.7;
+}
+
+/* Official Garuda Pancasila Emblem Wrapper */
+.hero-garuda-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.garuda-ambient-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.45) 0%, rgba(193, 18, 31, 0.25) 40%, rgba(0, 0, 0, 0) 70%);
+  border-radius: 50%;
+  filter: blur(25px);
+  pointer-events: none;
+}
+
+.garuda-pancasila-official {
+  max-width: 140px;
+  max-height: 140px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.6)) drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+  opacity: 0;
+  transform: scale(0.98) translateY(15px);
+  filter: blur(4px);
+  transition: all 1.5s ease-out;
+  animation: garudaFloating 5s ease-in-out infinite 1.5s;
+}
+
+.garuda-pancasila-official.revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  filter: blur(0);
+}
+
+@keyframes garudaFloating {
+  0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.6)); }
+  50% { transform: translateY(-8px) scale(1.03); filter: drop-shadow(0 0 40px rgba(212, 175, 55, 0.85)); }
+}
+
+/* HERO TITLE MUST BE PURE WHITE SOLID #FFFFFF (NO GRADIENT) */
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+  color: #FFFFFF !important;
+  background: none !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  text-shadow: 0 6px 30px rgba(0,0,0,0.4);
+  opacity: 0;
+  transform: scale(0.98);
+  filter: blur(4px);
+  transition: opacity 1.5s ease-out 0.4s, transform 1.5s ease-out 0.4s, filter 1.5s ease-out 0.4s;
+}
+
+.hero-title.revealed {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+.hero-tagline-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 28px;
+  background: rgba(193, 18, 31, 0.25);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--gold-accent);
+  margin-bottom: 36px;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(4px);
+  transition: opacity 1.5s ease-out 0.6s, transform 1.5s ease-out 0.6s, filter 1.5s ease-out 0.6s;
+  box-shadow: 0 8px 24px rgba(101,0,11,0.4);
+}
+
+.hero-tagline-badge.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.hero-cta-box {
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(4px);
+  transition: opacity 1.5s ease-out 0.8s, transform 1.5s ease-out 0.8s, filter 1.5s ease-out 0.8s;
+}
+
+.hero-cta-box.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--text-muted-dark);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+  color: var(--gold-accent);
+}
+
+.scroll-indicator span {
+  animation: scrollArrow 2s infinite;
+}
+
+@keyframes scrollArrow {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(6px); }
+  60% { transform: translateY(3px); }
+}
+
+/* --------------------------------------------------------------------------
+   8. PAGE 2 — ABOUT US (OFF WHITE BG & ACCURATE INDONESIA MAP)
+   -------------------------------------------------------------------------- */
+#about {
+  background-color: var(--bg-offwhite);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about-story-text {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  color: var(--text-on-light);
+  font-weight: 500;
+  margin-bottom: 40px;
+  border-left: 4px solid var(--red-primary);
+  padding-left: 24px;
+}
+
+.about-counters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.counter-card {
+  background: var(--bg-white);
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid var(--bg-lightgray);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--trans-fast), box-shadow var(--trans-fast);
+}
+
+.counter-card.full-width {
+  grid-column: 1 / -1;
+}
+
+.counter-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--red-primary);
+}
+
+.counter-number {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--red-primary);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.counter-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--text-on-light);
+}
+
+.generasi-emas-banner {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, var(--red-maroon), var(--red-wine));
+  color: var(--text-on-dark);
+  padding: 28px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: var(--shadow-gold);
+}
+
+.generasi-emas-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--gold-accent);
+  flex-shrink: 0;
+}
+
+.generasi-emas-title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--gold-accent);
+  margin-bottom: 4px;
+}
+
+.generasi-emas-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted-dark);
+}
+
+/* Accurate Indonesia Map Component Container - Page 2 */
+.about-network-wrapper {
+  background-color: var(--red-maroon);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+}
+
+.network-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.network-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-on-dark);
+  letter-spacing: 0.05em;
+}
+
+.network-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+  background: rgba(212, 175, 55, 0.15);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.network-status-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--gold-accent);
+  border-radius: 50%;
+  animation: pulseDot 1.5s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.map-visual-container {
+  width: 100%;
+  height: 380px;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--red-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.accurate-indonesia-map-img {
+  width: 98%;
+  height: auto;
+  max-height: 94%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4)) opacity(0.95);
+  transition: all 0.5s ease;
+}
+
+.map-nodes-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   9. PAGE 3 — VISI & MISI (DEEP RED BG)
+   -------------------------------------------------------------------------- */
+#visi-misi {
+  background-color: var(--red-deep);
+}
+
+.visi-hero-box {
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto 100px auto;
+  position: relative;
+  padding: 60px 40px;
+  background: var(--red-maroon);
+  border-radius: 32px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.visi-garuda-watermark-official {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: auto;
+  opacity: 0.06;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px rgba(212,175,55,0.4));
+}
+
+.visi-quote-large {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text-on-dark);
+  margin-top: 16px;
+}
+
+.visi-quote-large span {
+  color: var(--gold-accent);
+  background: rgba(212, 175, 55, 0.12);
+  padding: 0 8px;
+  border-radius: 6px;
+}
+
+.misi-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.misi-card-maroon {
+  background-color: var(--red-maroon);
+  padding: 40px 32px;
+  border-radius: 28px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  color: var(--text-on-dark);
+}
+
+.misi-card-maroon:hover {
+  background-color: var(--red-wine);
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-gold);
+  border-color: var(--gold-accent);
+}
+
+.misi-card-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--red-primary);
+  color: #FFFFFF;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  transition: all 0.4s ease;
+  box-shadow: var(--shadow-red);
+}
+
+.misi-card-maroon:hover .misi-card-icon {
+  background: var(--gold-accent);
+  color: var(--red-maroon);
+  transform: scale(1.1) rotate(6deg);
+  box-shadow: var(--shadow-gold);
+}
+
+.misi-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+}
+
+.misi-card-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-muted-dark);
+}
+
+/* --------------------------------------------------------------------------
+   10. PAGE 4 — JOURNEY (OFF WHITE BG TIMELINE)
+   -------------------------------------------------------------------------- */
+#journey {
+  background-color: var(--bg-offwhite);
+}
+
+.timeline-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 48px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+
+.timeline-tab-btn {
+  padding: 14px 28px;
+  background: var(--bg-white);
+  border: 1px solid var(--bg-lightgray);
+  border-radius: 40px;
+  color: var(--text-on-light);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.timeline-tab-btn:hover {
+  border-color: var(--red-primary);
+  color: var(--red-primary);
+}
+
+.timeline-tab-btn.active {
+  background: var(--red-primary);
+  color: #FFFFFF;
+  border-color: var(--red-primary);
+  box-shadow: var(--shadow-red);
+}
+
+.journey-detail-card-light {
+  background: var(--bg-white);
+  border-radius: 32px;
+  padding: 48px;
+  border: 1px solid var(--bg-lightgray);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.journey-badge-red {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(193, 18, 31, 0.12);
+  border: 1px solid var(--red-primary);
+  color: var(--red-primary);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.journey-title-dark {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+  color: var(--text-on-light);
+}
+
+.journey-date-red {
+  font-size: 0.9rem;
+  color: var(--red-primary);
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.journey-desc-dark {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary-light-theme);
+  margin-bottom: 32px;
+}
+
+/* Upload Simulator Container */
+.upload-dropzone-light {
+  border: 2px dashed var(--red-primary);
+  background: var(--bg-offwhite);
+  border-radius: 24px;
+  padding: 32px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-dropzone-light:hover {
+  border-color: var(--gold-accent);
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.upload-dropzone-light input[type="file"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-icon-red {
+  width: 48px;
+  height: 48px;
+  color: var(--red-primary);
+  margin-bottom: 12px;
+}
+
+.upload-title-dark {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-on-light);
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.upload-sub-dark {
+  font-size: 0.8rem;
+  color: var(--text-secondary-light-theme);
+}
+
+.preview-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(101, 0, 11, 0.95);
+  backdrop-filter: blur(16px);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.lightbox-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-content-box {
+  max-width: 900px;
+  width: 90%;
+  background: var(--red-maroon);
+  border-radius: 24px;
+  padding: 32px;
+  position: relative;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #FFFFFF;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.lightbox-close-btn:hover {
+  background: var(--red-primary);
+}
+
+/* --------------------------------------------------------------------------
+   11. PAGE 5 — THE TYMPL (DEEP RED BG)
+   -------------------------------------------------------------------------- */
+#tympl {
+  background-color: var(--red-deep);
+}
+
+.tympl-carousel-wrapper {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 20px 0 40px 0;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tympl-carousel-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tympl-carousel-wrapper::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.tympl-carousel-wrapper::-webkit-scrollbar-thumb {
+  background: var(--gold-accent);
+  border-radius: 4px;
+}
+
+.tympl-card-maroon {
+  flex: 0 0 340px;
+  scroll-snap-align: start;
+  background: var(--red-maroon);
+  border-radius: 28px;
+  padding: 36px 28px;
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: var(--shadow-md);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  color: var(--text-on-dark);
+}
+
+.tympl-card-maroon:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-gold);
+  border-color: var(--gold-accent);
+  background: var(--red-wine);
+}
+
+.tympl-card-num {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(212, 175, 55, 0.18);
+  position: absolute;
+  top: 16px;
+  right: 24px;
+}
+
+.tympl-card-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--gold-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+.tympl-card-maroon:hover .tympl-card-icon {
+  background: var(--red-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-red);
+}
+
+.tympl-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+}
+
+.tympl-card-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted-dark);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   12. PAGE 6 & 7 — PROGRAM DETAILS (OFF WHITE & PURE WHITE BGS)
+   -------------------------------------------------------------------------- */
+#program-details-1 {
+  background-color: var(--bg-offwhite);
+}
+
+#program-details-2 {
+  background-color: var(--bg-white);
+}
+
+.magazine-block {
+  margin-bottom: 80px;
+  padding-bottom: 80px;
+  border-bottom: 1px solid var(--bg-lightgray);
+}
+
+.magazine-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.magazine-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.magazine-grid.reverse {
+  direction: rtl;
+}
+
+.magazine-grid.reverse > * {
+  direction: ltr;
+}
+
+.magazine-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--red-primary);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.magazine-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  color: var(--text-on-light);
+}
+
+.magazine-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-secondary-light-theme);
+  margin-bottom: 24px;
+}
+
+.magazine-features {
+  list-style: none;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.magazine-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-on-light);
+}
+
+.magazine-features li svg {
+  width: 20px;
+  height: 20px;
+  color: var(--red-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.magazine-media-card-maroon {
+  background: var(--red-maroon);
+  border-radius: 28px;
+  height: 380px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.magazine-media-placeholder {
+  text-align: center;
+  color: var(--text-on-dark);
+  padding: 24px;
+}
+
+.magazine-media-placeholder svg {
+  width: 56px;
+  height: 56px;
+  color: var(--gold-accent);
+  margin-bottom: 12px;
+}
+
+.magazine-media-label {
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+}
+
+/* --------------------------------------------------------------------------
+   13. PAGE 8 — FOUNDER MESSAGE (DEEP RED TO DARK MAROON BG)
+   -------------------------------------------------------------------------- */
+#founder-message {
+  position: relative;
+  text-align: center;
+}
+
+.founder-ambient-glow {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(193, 18, 31, 0.35) 0%, rgba(101, 0, 11, 0) 70%);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.founder-card {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.founder-avatar-frame {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, var(--red-primary), var(--gold-accent));
+  box-shadow: var(--shadow-gold);
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.founder-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--red-wine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.founder-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.4s ease;
+}
+
+.founder-avatar-frame:hover .founder-photo {
+  transform: scale(1.06);
+}
+
+.founder-quote-box {
+  margin-bottom: 32px;
+  min-height: 120px;
+}
+
+.founder-quote {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text-on-dark);
+  font-style: italic;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background-color: var(--gold-accent);
+  vertical-align: middle;
+  margin-left: 4px;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.founder-name {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  color: var(--gold-accent);
+  margin-bottom: 4px;
+}
+
+.founder-title {
+  font-size: 0.85rem;
+  color: var(--text-muted-dark);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   14. PAGE 9 — INDONESIAN YOUTH NETWORK (DARK MAROON TO DEEP RED BG)
+   -------------------------------------------------------------------------- */
+#youth-network {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 120px 0;
+}
+
+.youth-network-bg-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(193, 18, 31, 0.3) 0%, rgba(212, 175, 55, 0.15) 45%, rgba(101, 0, 11, 0) 75%);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+.network-garuda-backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: auto;
+  opacity: 0.05;
+  pointer-events: none;
+  filter: drop-shadow(0 0 30px rgba(212,175,55,0.5));
+}
+
+.youth-network-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.accurate-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  height: 600px;
+  margin: 36px auto 48px auto;
+  border-radius: 32px;
+  background: rgba(101, 0, 11, 0.9);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 0 60px rgba(139, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.accurate-main-map-img {
+  width: 98%;
+  height: auto;
+  max-height: 95%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.45));
+  opacity: 0;
+  transform: scale(0.96);
+  transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accurate-main-map-img.revealed {
+  opacity: 0.95;
+  transform: scale(1);
+}
+
+.youth-nodes-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Interactive Map Tooltip */
+.map-tooltip {
+  position: absolute;
+  bottom: 24px;
+  left: 32px;
+  background: rgba(101, 0, 11, 0.95);
+  border: 1px solid var(--gold-accent);
+  padding: 16px 22px;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(212, 175, 55, 0.3);
+  text-align: left;
+  max-width: 360px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+  z-index: 10;
+}
+
+.map-tooltip.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tooltip-province {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--gold-accent);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tooltip-province::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--red-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--red-bright);
+}
+
+.tooltip-quote {
+  font-size: 0.88rem;
+  color: var(--text-muted-dark);
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.slogan-reveal-box {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease 0.6s;
+}
+
+.slogan-reveal-box.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slogan-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: #FFFFFF;
+}
+
+.slogan-gold {
+  color: var(--gold-accent);
+  text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+}
+
+.slogan-sub {
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  color: var(--text-muted-dark);
+  line-height: 1.6;
+  max-width: 760px;
+  margin: 0 auto 36px auto;
+  font-weight: 400;
+}
+
+/* --------------------------------------------------------------------------
+   15. PAGE 10 — THANK YOU & CLOSING (OFF WHITE BG)
+   -------------------------------------------------------------------------- */
+#thank-you {
+  background-color: var(--bg-offwhite);
+  text-align: center;
+  padding: 140px 0;
+}
+
+.thank-you-box {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.thank-you-logo-img {
+  height: 90px;
+  width: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 15px rgba(193,18,31,0.3));
+}
+
+.thank-you-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  color: var(--red-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.thank-you-text {
+  font-size: 1.25rem;
+  color: var(--text-on-light);
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.instagram-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  background: var(--bg-white);
+  border: 1px solid var(--bg-lightgray);
+  border-radius: 40px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-on-light);
+  text-decoration: none;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.instagram-badge:hover {
+  border-color: var(--red-primary);
+  color: var(--red-primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* --------------------------------------------------------------------------
+   16. FOOTER (DARK MAROON BG WITH SUBTLE BATIK ACCENT)
+   -------------------------------------------------------------------------- */
+footer {
+  background-color: var(--red-maroon);
+  color: var(--text-muted-dark);
+  padding: 60px 0 40px 0;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  font-size: 0.88rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-batik-texture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.08;
+  background-image: radial-gradient(rgba(212, 175, 55, 0.5) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-quote {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--gold-accent);
+  letter-spacing: 0.1em;
+}
+
+.footer-copy {
+  color: var(--text-on-dark);
+}
+
+/* --------------------------------------------------------------------------
+   17. RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .about-grid, .journey-detail-card-light, .magazine-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .misi-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .accurate-map-stage {
+    height: 440px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  section {
+    padding: 80px 0;
+  }
+
+  .about-counters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tympl-card-maroon {
+    flex: 0 0 280px;
+  }
+
+  .hero-emblem-row {
+    gap: 20px;
+  }
+
+  .hero-logo-img {
+    height: 80px;
+  }
+
+  .hero-garuda-wrapper {
+    width: 110px;
+    height: 110px;
+  }
+
+  .garuda-pancasila-official {
+    max-width: 110px;
+    max-height: 110px;
+  }
+
+  .accurate-map-stage {
+    height: 320px;
+  }
+
+  .map-tooltip {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}
